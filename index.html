@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Game Picker</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 40px;
+    }
+    textarea {
+      width: 80%;
+      height: 120px;
+      margin: 10px;
+      border-radius: 10px;
+      padding: 10px;
+      border: none;
+    }
+    button {
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: none;
+      background: #38bdf8;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 24px;
+      color: #22c55e;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🎮 Random Game Picker</h1>
+
+<p>Paste your games (one per line):</p>
+<textarea id="games"></textarea><br>
+
+<button onclick="pickGame()">Pick a Game</button>
+
+<div id="result"></div>
+
+<script>
+function pickGame() {
+  let input = document.getElementById("games").value;
+  let list = input.split("\n").filter(g => g.trim() !== "");
+
+  if (list.length === 0) {
+    document.getElementById("result").innerText = "Add some games first!";
+    return;
+  }
+
+  let random = list[Math.floor(Math.random() * list.length)];
+  document.getElementById("result").innerText = "Play: " + random;
+}
+</script>
+
+</body>
+</html>
